@@ -1,0 +1,410 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Order #{{ order.id }} | Clinic OS
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <div>
+        <h1 class="page-title">Order #{{ order.id }}</h1>
+
+        <p class="page-description">
+            Medical order details
+        </p>
+    </div>
+
+    <a href="{{ url_for('medical_orders.list_orders') }}"
+       class="btn btn-outline-secondary">
+        Back to Orders
+    </a>
+
+</div>
+
+
+<!-- Order Information -->
+
+<div class="content-card mt-4">
+
+    <h4 class="mb-4">Order Information</h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <small class="text-muted">Urgency</small>
+            <p class="fw-semibold">{{ order.urgency_name }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Category</small>
+            <p class="fw-semibold">{{ order.category_name }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Completion Status</small>
+            <p class="fw-semibold">
+                {{ order.completion_status or "Not recorded" }}
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Ordering NPI</small>
+            <p class="fw-semibold">{{ order.ordering_npi }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Servicing NPI</small>
+            <p class="fw-semibold">{{ order.servicing_npi }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Policy Set ID</small>
+            <p class="fw-semibold">{{ order.policy_set_id }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Service Location ID</small>
+            <p class="fw-semibold">{{ order.service_location_id }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Created At</small>
+            <p class="fw-semibold">{{ order.created_at }}</p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Recommended Completion</small>
+            <p class="fw-semibold">
+                {{ order.recommended_completion_date or "Not specified" }}
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <small class="text-muted">Expires On</small>
+            <p class="fw-semibold">{{ order.expires_on }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Future Sections -->
+
+
+<div class="content-card mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4>Services</h4>
+
+        <span class="badge bg-secondary">
+            {{ services | length }} Services
+        </span>
+
+    </div>
+
+
+    {% if services %}
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Service ID</th>
+                        <th>CPT ID</th>
+                        <th>Units</th>
+                        <th>Coverage</th>
+                        <th>Authorization</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for service in services %}
+
+                        <tr>
+
+                            <td>{{ service.service_id }}</td>
+
+                            <td>{{ service.cpt_id }}</td>
+
+                            <td>{{ service.units }}</td>
+
+                            <td>{{ service.coverage_status }}</td>
+
+                            <td>{{ service.authorization_status }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="text-muted">
+            No services have been added to this order.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+    
+<div class="content-card mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4>Authorization History</h4>
+
+        <span class="badge bg-secondary">
+            {{ authorizations | length }} Requests
+        </span>
+
+    </div>
+
+
+    {% if authorizations %}
+
+        {% for auth in authorizations %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <h5>
+                        Authorization #{{ auth.authorization_request_id }}
+                    </h5>
+
+                    <span class="badge bg-primary">
+                        {{ auth.units_requested }} Units Requested
+                    </span>
+
+                </div>
+
+
+                <p class="text-muted">
+                    Service CPT: {{ auth.cpt_id }}
+                </p>
+
+
+                <hr>
+
+
+                <h6>Submission</h6>
+
+                {% if auth.tracking_code %}
+
+                    <p>
+                        Tracking Code:
+                        <strong>{{ auth.tracking_code }}</strong>
+                    </p>
+
+                    <p>
+                        Submitted:
+                        {{ auth.submitted_at }}
+                    </p>
+
+                {% else %}
+
+                    <p class="text-muted">
+                        No submission recorded.
+                    </p>
+
+                {% endif %}
+
+
+                <hr>
+
+
+                <h6>Decision</h6>
+
+                {% if auth.approval_code %}
+
+                    <span class="badge bg-success">
+                        Approved
+                    </span>
+
+                    <p class="mt-2">
+                        Approval Code:
+                        {{ auth.approval_code }}
+                    </p>
+
+                    <p>
+                        Units Approved:
+                        {{ auth.units_approved }}
+                    </p>
+
+                    <p>
+                        Effective:
+                        {{ auth.effective_date }}
+                    </p>
+
+                    <p>
+                        Expires:
+                        {{ auth.expiration_date }}
+                    </p>
+
+                {% elif auth.denial_decision_at %}
+
+                    <span class="badge bg-danger">
+                        Denied
+                    </span>
+
+                    <p class="mt-2">
+                        Reason:
+                        {{ auth.denial_reason or "No reason provided" }}
+                    </p>
+
+                    <p>
+                        Final Denial:
+                        {{ "Yes" if auth.denial_final else "No" }}
+                    </p>
+
+                {% else %}
+
+                    <span class="badge bg-warning text-dark">
+                        Decision Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="text-muted">
+            No authorization requests have been recorded.
+        </p>
+
+    {% endif %}
+
+
+</div>
+
+<!-- Denial and Appeal History -->
+
+<div class="content-card mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4>Denials & Appeals</h4>
+
+        <span class="badge bg-secondary">
+            {{ denials | length }} Denials
+        </span>
+
+    </div>
+
+
+    {% if denials %}
+
+        {% for denial in denials %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <h5>Denial #{{ denial.denial_id }}</h5>
+
+                    {% if denial.final %}
+
+                        <span class="badge bg-danger">
+                            Final Denial
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            Non-final Denial
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <p class="text-muted">
+                    Authorization #{{ denial.authorization_request_id }}
+                    | CPT {{ denial.cpt_id }}
+                </p>
+
+
+                <h6>Denial Reason</h6>
+
+                <p>
+                    {{ denial.reason or "No reason provided." }}
+                </p>
+
+
+                <p>
+                    <small class="text-muted">
+                        Decision Date: {{ denial.decision_at }}
+                    </small>
+                </p>
+
+
+                <hr>
+
+
+                <h6>Appeal History</h6>
+
+                {% if denial.appeal_id %}
+
+                    <p>
+                        Appeal #{{ denial.appeal_id }}
+                    </p>
+
+                    <p>
+                        Submitted: {{ denial.appeal_submitted_at }}
+                    </p>
+
+                {% else %}
+
+                    <p class="text-muted">
+                        No appeal has been submitted.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="text-muted">
+            No denials have been recorded for this order.
+        </p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="content-card mt-4">
+
+    <h4>Completion History</h4>
+
+    <p class="text-muted">
+        Historical completion status changes will appear here.
+    </p>
+
+</div>
+
+{% endblock %}

@@ -71,6 +71,8 @@ CREATE TABLE medical_order_completion_status (
     CONSTRAINT fk_mocs_completion_status
         FOREIGN KEY (completion_status_id)
         REFERENCES completion_status (id)
+     
+    #TODO: add index on (medical_order_id, updated_at)
 );
 
 CREATE TABLE service (

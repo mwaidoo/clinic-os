@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Clinic OS
+{% endblock %}
+
+
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<p class="page-description">
+    Welcome to your medical order management system.
+</p>
+
+
+<div class="row g-3 mt-3">
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p>Total Medical Orders</p>
+            <h2>--</h2>
+            <small>Coming soon</small>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p>Pending Authorizations</p>
+            <h2>--</h2>
+            <small>Coming soon</small>
+        </div>
+    </div>
+
+
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <p>Completed Orders</p>
+            <h2>--</h2>
+            <small>Coming soon</small>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="content-card mt-4">
+
+    <h4>Getting Started</h4>
+
+    <p>
+        Your medical order management system is ready.
+        Start by viewing your medical orders.
+    </p>
+
+    <a href="{{ url_for('medical_orders.list_orders') }}"
+       class="btn btn-primary">
+        View Medical Orders
+    </a>
+
+</div>
+
+{% endblock %}

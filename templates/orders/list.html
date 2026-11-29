@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Medical Orders | Clinic OS
+{% endblock %}
+
+
+{% block content %}
+
+<h1 class="page-title">Medical Orders</h1>
+
+<p class="page-description">
+    View and manage medical orders.
+</p>
+
+
+<div class="content-card mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4>All Medical Orders</h4>
+
+        <span class="badge bg-secondary">
+            {{ orders | length }} Orders
+        </span>
+
+    </div>
+
+
+    {% if orders %}
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Urgency</th>
+                        <th>Category</th>
+                        <th>Ordering NPI</th>
+                        <th>Servicing NPI</th>
+                        <th>Created</th>
+                        <th>Expires</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                        <tr>
+
+                            <td>
+                                <a href="{{ url_for('medical_orders.order_detail', order_id=order.id) }}">
+                                        #{{ order.id }}
+                                </a>
+                            </td>
+
+                            <td>{{ order.urgency_name }}</td>
+
+                            <td>{{ order.category_name }}</td>
+
+                            <td>{{ order.ordering_npi }}</td>
+
+                            <td>{{ order.servicing_npi }}</td>
+
+                            <td>
+                                {{ order.created_at }}
+                            </td>
+
+                            <td>
+                                {{ order.expires_on }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+
+            <h5>No Medical Orders Found</h5>
+
+            <p class="text-muted">
+                There are currently no medical orders in the database.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

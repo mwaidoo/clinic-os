@@ -1,0 +1,177 @@
+
+/* General page styling */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #263445;
+}
+
+
+/* Main application layout */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* Navigation sidebar */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: #24364b;
+    color: white;
+    padding: 25px 15px;
+}
+
+
+.sidebar-brand {
+    padding: 0 10px 30px;
+}
+
+.sidebar-brand h3 {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand small {
+    color: #b9c8d8;
+}
+
+
+/* Sidebar navigation */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.sidebar-nav .nav-link {
+    color: #d5deea;
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+
+.sidebar-nav .nav-link:hover {
+    background-color: #344b64;
+    color: white;
+}
+
+
+.sidebar-nav .nav-link span {
+    margin-right: 10px;
+}
+
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.topbar {
+    height: 65px;
+    background-color: white;
+    border-bottom: 1px solid #e5e9ef;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    font-weight: 600;
+}
+
+
+.page-content {
+    padding: 30px;
+}
+
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+
+.page-description {
+    color: #778392;
+}
+
+
+/* Dashboard cards */
+
+.dashboard-card {
+    background-color: white;
+    padding: 22px;
+    border: 1px solid #e5e9ef;
+    border-radius: 9px;
+    height: 100%;
+}
+
+
+.dashboard-card p {
+    color: #778392;
+    margin-bottom: 12px;
+}
+
+
+.dashboard-card h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+
+.dashboard-card small {
+    color: #8a96a5;
+}
+
+
+/* General content cards */
+
+.content-card {
+    background-color: white;
+    border: 1px solid #e5e9ef;
+    border-radius: 9px;
+    padding: 25px;
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 8px;
+    }
+
+    .sidebar-brand small,
+    .sidebar-brand h3 {
+        font-size: 0;
+    }
+
+    .sidebar-nav .nav-link {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .sidebar-nav .nav-link span {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+}
