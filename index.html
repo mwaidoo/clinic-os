@@ -1,0 +1,156 @@
+<!--TODO: add default values-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prior Authorization Form</title>
+  </head>
+  <body>
+    <main>
+        <h1>Prior Authorization Form</h1>
+        <form action="" method="post">
+            <section aria-labelledby="patient-heading">
+                <h2 id="patient-heading">Patient Information</h2>
+                <label for="pt-first-name">First Name</label>
+                <input type="text" id="pt-first-name" name="pt-first-name">
+                <label for="pt-last-name">Last Name</label>
+                <input type="text" id="pt-last-name" name="pt-last-name">
+                <label for="dob">DOB</label>
+                <input type="date" id="dob" name="dob">
+                <label for="mrn">MRN</label>
+                <input type="text" id="mrn" name="mrn">
+            </section>
+            <section aria-labelledby="policies-heading">
+                <h2 id="policies-heading">Insurance Policies</h2>
+                <label for="insurer-1">Insurer 1</label>
+                <input type="text" id="insurer-1" name="insurer-1">
+                <label for="policy-1">Policy 1</label>
+                <input type="text" id="policy-1" name="policy-1">
+                <label for="insurer-2">Insurer 2</label>
+                <input type="text" id="insurer-2" name="insurer-2">
+                <label for="policy-2">Policy 2</label>
+                <input type="text" id="policy-2" name="policy-2">
+                <label for="insurer-3">Insurer 3</label>
+                <input type="text" id="insurer-3" name="insurer-3">
+                <label for="policy-3">Policy 3</label>
+                <input type="text" id="policy-3" name="policy-3">
+            </section>
+            <section aria-labelledby="service-heading">
+                <h2 id="service-heading">Service Details</h2>
+                <label for="ordering-npi">Ordering NPI</label>
+                <input type="text" id="ordering-npi" name="ordering-npi">
+                <label for="cpt">CPT Code</label>
+                <input type="text" id="cpt" name="cpt">
+                <label for="units">Units Ordered</label>
+                <input type="number" id="units" name="units">
+                <label for="exp-dos">Expected DOS</label>
+                <input type="date" id="exp-dos" name="exp-dos">
+            </section>
+            <section aria-labelledby="coverage-heading">
+                <h2 id="coverage-heading">Coverage Details</h2>
+                <fieldset>
+                    <legend>Coverage Inquiry</legend>
+                    <input type="radio" id="cov-inq-submitted" name="cov-inq" value="submitted">
+                    <label for="cov-inq-submitted">Submitted</label>
+                    <input type="radio" id="cov-inq-not-sub" name="cov-inq" value="not-submitted" checked>
+                    <label for="cov-inq-not-sub">Not Submitted</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Coverage Determination</legend>
+                    <input type="radio" id="covered" name="coverage" value="covered">
+                    <label for="covered">Covered</label>
+                    <input type="radio" id="not-covered" name="coverage" value="not-covered">
+                    <label for="not-covered">Not Covered</label>
+                    <input type="radio" id="cov-unknown" name="coverage" value="unknown" checked>
+                    <label for="cov-unknown">Unknown</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Deductible Applies</legend>
+                    <label for="ded-applies">Yes</label>
+                    <input type="radio" id="ded-applies" name="ded-applies" value="yes">
+                    <label for="ded-does-not-apply">No</label>
+                    <input type="radio" id="ded-does-not-apply" name="ded-applies" value="no">
+                    <label for="ded-app-unknown">Unknown</label>
+                    <input type="radio" id="ded-app-unknown" name="ded-applies" value="unknown" checked>
+                </fieldset>
+                <label for="copay">Copay</label>
+                <input type="number" id="copay" name="copay">
+                <label for="coinsurance">Coinsurance</label>
+                <input type="number" id="coinsurance" name="coinsurance" min="0" step="0.01">
+                <label for="rem-ded">Rem Ded</label>
+                <input type="number" id="rem-ded" name="rem-ded">
+                <label for="rem-oop">Rem OOP</label>
+                <input type="number" id="rem-oop" name="rem-oop">
+                <label for="cov-det-date">Coverage Determination Date</label>
+                <input type="date" id="cov-det-date" name="cov-det-date">
+            </section>
+            <section aria-labelledby="authorization-heading">
+                <h2 id="authorization-heading">Authorization Details</h2>
+                <fieldset>
+                    <legend>Authorization Required</legend>
+                    <label for="auth-req">Yes</label>
+                    <input type="radio" id="auth-req" name="auth-req" value="yes">
+                    <label for="auth-not-req">No</label>
+                    <input type="radio" id="auth-not-req" name="auth-req" value="no">
+                    <label for="unknown-auth-req">Unknown</label>
+                    <input type="radio" id="unknown-auth-req" name="auth-req" value="unknown" checked>
+                </fieldset>
+                <fieldset>
+                    <legend>Prior Authorization Submitted</legend>
+                    <label for="pa-req-submitted">Yes</label>
+                    <input type="radio" id="pa-req-submitted" name="pa-req-submitted" value="yes">
+                    <label for="pa-req-not-submitted">No</label>
+                    <input type="radio" id="pa-req-not-submitted" name="pa-req-submitted" value="no" checked>
+                </fieldset>
+                <fieldset>
+                    <legend>Approved</legend>
+                    <label for="approved">Yes</label>
+                    <input type="radio" id="approved" name="approved" value="yes">
+                    <label for="not-approved">No</label>
+                    <input type="radio" id="not-approved" name="approved" value="no" checked>
+                </fieldset>
+                <fieldset>
+                    <legend>Denied</legend>
+                    <label for="denied">Yes</label>
+                    <input type="radio" id="denied" name="denied" value="yes">
+                    <label for="not-denied">No</label>
+                    <input type="radio" id="not-denied" name="denied" value="no" checked>
+                </fieldset>
+                <fieldset>
+                    <legend>Under Appeal</legend>
+                    <label for="under-appeal">Yes</label>
+                    <input type="radio" id="under-appeal" name="under-appeal" value="yes">
+                    <label for="not-under-appeal">No</label>
+                    <input type="radio" id="not-under-appeal" name="under-appeal" value="no" checked>
+                </fieldset>
+                <label for="approval-code">Approval #</label>
+                <input type="text" id="approval-code" name="approval-code">
+                <label for="auth-decision-date">Authorization Determination Date</label>
+                <input type="date" id="auth-decision-date" name="auth-decision-date">
+                <label for="eff-date">Effective Date</label>
+                <input type=date id="eff-date" name="eff-date">
+                <label for="exp-date">Expiration Date</label>
+                <input type=date id="exp-date" name="exp-date">
+            </section>
+            <section aria-labelledby="sources-heading">
+                <h2 id="sources-heading">Sources</h2>
+                <label for="url">URL</label>
+                <input type="url" id="url" name="url">
+                <label for="transaction-number">Transaction #</label>
+                <input type="text" id="transaction-number" name="transaction-number">
+                <label for="agent-first-name">Agent First Name</label>
+                <input type="text" id="agent-first-name" name="agent-first-name">
+                <label for="agent-last-initial">Agent Last Initial</label>
+                <input type="text" id="agent-last-inital" name="agent-last-initial">
+                <label for="tel-no">Tel #</label>
+                <input type="tel" id="tel-no" name="tel-no" pattern="[0-9]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}">
+                <label for="fax-no">Fax #</label>
+                <input type="tel" id="fax-no" name="fax-no" pattern="[0-9]{1}-[0-9]{3}-[0-9]{3}-[0-9]{4}">
+                <label for="ref-no">Ref #</label>
+                <input type="text" id="ref-no" name="ref-no">
+            </section>
+        </form>
+    </main>
+  </body>
+</html>
