@@ -1,6 +1,6 @@
 CREATE TABLE pa_requirement_inquiry (
     task_id INT,
-    communication_id INT AUTO_INCREMENT,
+    communication_id INT,
     submission_method ENUM ('TEL','FAX','WEB'),
     submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -18,14 +18,13 @@ CREATE TABLE pa_requirement_determination (
 
 CREATE TABLE pa_request (
     task_id INT,
-    communication_id INT AUTO_INCREMENT,
+    communication_id INT,
     submission_method ENUM ('TEL','FAX','WEB'),
     submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     request_id VARCHAR(32) NULL,
 
     PRIMARY KEY (task_id, communication_id),
-    FOREIGN KEY (task_id) REFERENCES task (id),
-    CHECK (units_requested > 0)
+    FOREIGN KEY (task_id) REFERENCES task (id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE denial (

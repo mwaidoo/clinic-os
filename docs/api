@@ -1,0 +1,28 @@
+planned structure for prior auth feature
+authorization-app/
+│
+├── src/
+│   │
+│   ├── server.js
+│   ├── db.js
+│   │
+│   ├── routes/
+│   │   ├── orders.js
+│   │   ├── coverage.js
+│   │   ├── authorization.js
+│   │   └── reference.js
+│   │
+│   ├── controllers/
+│   │   ├── ordersController.js
+│   │   ├── coverageController.js
+│   │   ├── authorizationController.js
+│   │   └── referenceController.js
+│   │
+│   └── services/
+│       ├── ordersService.js
+│       ├── coverageService.js
+│       └── authorizationService.js
+│
+├── .env
+├── .gitignore
+└── package.json

@@ -31,13 +31,13 @@ CREATE TABLE benefit (
 
     CHECK (max_all_amt >= 0),
     CHECK (coins_rate BETWEEN 0 AND 1),
-    CHECK (copay_amount >= 0)
+    CHECK (copay >= 0)
 ) ENGINE=InnoDB;
 
 CREATE TABLE exclusion (
     task_id INT,
     communication_id INT,
-    reason VARCHAR(255) NULL
+    reason VARCHAR(255) NULL,
 
     PRIMARY KEY (task_id, communication_id),
     FOREIGN KEY (task_id, communication_id) REFERENCES coverage_determination (task_id, communication_id)

@@ -30,10 +30,11 @@ CREATE TABLE authorization_status (
 ) ENGINE=InnoDB;
 
 CREATE TABLE authorization_status_history (
-    service_id INT,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    task_id INT,
     authorization_status_id INT NOT NULL,
     updated_at DATETIME NOT NULL,
 
-    FOREIGN KEY (order_id) REFERENCES medical_order (id),
+    FOREIGN KEY (task_id) REFERENCES task (id),
     FOREIGN KEY (authorization_status_id) REFERENCES authorization_status (id)
 );
