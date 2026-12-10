@@ -5,16 +5,15 @@ CREATE TABLE completion_status (
     code VARCHAR(16) NOT NULL UNIQUE,
     name VARCHAR(32) NOT NULL,
     description VARCHAR(255) NULL,
-    is_terminal TINYINT(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;
 
 CREATE TABLE completion_status_history (
     order_id INT,
-    status_id INT NOT NULL,
-    updated_at DATETIME NOT NULL,
+    completion_status_id INT NOT NULL,
+    entry_date DATETIME NOT NULL,
 
     FOREIGN KEY (order_id) REFERENCES medical_order (id),
-    FOREIGN KEY (status_id) REFERENCES order_status
+    FOREIGN KEY (completion_status_id) REFERENCES completion_status (id)
 );
 
 /*CREATE TABLE export();*/

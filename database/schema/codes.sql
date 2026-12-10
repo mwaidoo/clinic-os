@@ -1,14 +1,11 @@
-DROP DATABASE IF EXISTS code_db;
-CREATE DATABASE code_db;
-USE code_db;
+DROP DATABASE IF EXISTS medical_code_db;
+CREATE DATABASE medical_code_db;
+USE medical_code_db;
 
 CREATE TABLE cpt (
     id INT AUTO_INCREMENT PRIMARY KEY,
     code CHAR(5) NOT NULL UNIQUE,
     description VARCHAR(255) NULL,
-    category_id INT NOT NULL,
-
-    CONSTRAINT fk_cpt_category FOREIGN KEY (category_id) REFERENCES category (id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE modifier (
@@ -17,7 +14,10 @@ CREATE TABLE modifier (
     description VARCHAR(255) NULL
 ) ENGINE=InnoDB;
 
-CREATE TABLE modifier_category (-- cpt-modifier pairs must agree on category
+-- TODO: modifier validation: needs rework, skipped for now
+/*
+CREATE TABLE cpt_category();
+CREATE TABLE modifier_category (
     modifier_id INT NOT NULL,
     category_id INT NOT NULL,
 
@@ -27,6 +27,8 @@ CREATE TABLE modifier_category (-- cpt-modifier pairs must agree on category
     CONSTRAINT fk_mc_modifier FOREIGN KEY (modifier_id) REFERENCES modifier (id) ON DELETE CASCADE,
     CONSTRAINT fk_mc_category FOREIGN KEY (category_id) REFERENCES category (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- cpt-modifier pairs must agree on category
 
 CREATE TABLE cpt_modifier_override (-- stores exceptions to cpt-modifier pairing rules
     cpt_id INT NOT NULL,
@@ -61,3 +63,4 @@ CREATE TABLE icd10 (
     code VARCHAR(8) NOT NULL UNIQUE,
     description VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
+*/

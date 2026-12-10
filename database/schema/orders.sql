@@ -5,14 +5,14 @@ USE order_db;
 CREATE TABLE order_type (
     id INT AUTO_INCREMENT PRIMARY KEY,
     code VARCHAR(16) NOT NULL UNIQUE,
-    name VARCHAR(32) NOT NULL,
+    name VARCHAR(32) NOT NULL UNIQUE,
     description VARCHAR(255) NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE urgency (
     id INT AUTO_INCREMENT PRIMARY KEY,
     code VARCHAR(16) NOT NULL UNIQUE,
-    name VARCHAR(32) NOT NULL,
+    name VARCHAR(32) NOT NULL UNIQUE,
     description VARCHAR(255) NULL
 ) ENGINE=InnoDB;
 
@@ -21,18 +21,19 @@ CREATE TABLE medical_order (
     patient_id INT NOT NULL,
     urgency_id INT NOT NULL,
     type_id INT NOT NULL,
-    npi_ordering CHAR(10) NOT NULL,
-    npi_rendering CHAR(10) NULL,
+    ordering_npi CHAR(10) NOT NULL,
+    rendering_npi CHAR(10) NULL,
     service_location_id INT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    draft_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    signature_date DATETIME NULL,
     target_date DATE NULL,
-    expires_on DATE NOT NULL,
+    expiration_date DATE NOT NULL,
 
     FOREIGN KEY (patient_id) REFERENCES patient_db.patient (id),
     FOREIGN KEY (urgency_id) REFERENCES urgency (id),
     FOREIGN KEY (type_id) REFERENCES order_type (id),
-    FOREIGN KEY (npi_ordering) REFERENCES provider_db.provider (npi),
-    FOREIGN KEY (npi_rendering) REFERENCES provider_db.provider (npi),
+    FOREIGN KEY (ordering_npi) REFERENCES provider_db.provider (npi),
+    FOREIGN KEY (rendering_npi) REFERENCES provider_db.provider (npi),
     FOREIGN KEY (service_location_id) REFERENCES provider_db.service_location (id)
 ) ENGINE=InnoDB;
 
@@ -49,17 +50,17 @@ CREATE TABLE service (
     dx_2 VARCHAR(7) NULL,
     dx_3 VARCHAR(7) NULL,
     dx_4 VARCHAR(7) NULL,
-    units SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    units_ordered SMALLINT UNSIGNED NOT NULL DEFAULT 1,
 
     FOREIGN KEY (order_id) REFERENCES medical_order (id),
-    FOREIGN KEY (cpt_id) REFERENCES cpt (id),
-    FOREIGN KEY (mod_1) REFERENCES modifier (code),
-    FOREIGN KEY (mod_2) REFERENCES modifier (code),
-    FOREIGN KEY (mod_3) REFERENCES modifier (code),
-    FOREIGN KEY (mod_4) REFERENCES modifier (code),
-    FOREIGN KEY (dx_1) REFERENCES diagnosis (code),
-    FOREIGN KEY (dx_2) REFERENCES diagnosis (code),
-    FOREIGN KEY (dx_3) REFERENCES diagnosis (code),
-    FOREIGN KEY (dx_4) REFERENCES diagnosis (code),
-    CHECK (units > 0)
+    FOREIGN KEY (cpt_id) REFERENCES code_db.cpt (id),
+    FOREIGN KEY (mod_1) REFERENCES code_db.modifier (code),
+    FOREIGN KEY (mod_2) REFERENCES code_db.modifier (code),
+    FOREIGN KEY (mod_3) REFERENCES code_db.modifier (code),
+    FOREIGN KEY (mod_4) REFERENCES code_db.modifier (code),
+    FOREIGN KEY (dx_1) REFERENCES code_db.diagnosis (code),
+    FOREIGN KEY (dx_2) REFERENCES code_db.diagnosis (code),
+    FOREIGN KEY (dx_3) REFERENCES code_db.diagnosis (code),
+    FOREIGN KEY (dx_4) REFERENCES code_db.diagnosis (code),
+    CHECK (units_ordered > 0)
 ) ENGINE=InnoDB;

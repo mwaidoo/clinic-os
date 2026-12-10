@@ -1,7 +1,8 @@
+USE order_db;
+
 CREATE TABLE coverage_inquiry (
     task_id INT,
     communication_id INT,
-    request_id VARCHAR(32) NULL,
 
     PRIMARY KEY (task_id, communication_id),
     FOREIGN KEY (task_id) REFERENCES task (id),
@@ -12,7 +13,7 @@ CREATE TABLE coverage_determination (
     task_id INT,
     communication_id INT,
     determination ENUM ('BENEFIT','EXCLUSION'),
-    determined_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    determination_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (task_id, communication_id),
     FOREIGN KEY (task_id, communication_id) REFERENCES coverage_inquiry (task_id, communication_id)

@@ -5,7 +5,8 @@ USE communication_db;
 CREATE TABLE communication (
     id INT AUTO_INCREMENT PRIMARY KEY,
     communication_method ENUM ('TEL','FAX','WEB') NOT NULL,
-    occured_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    communication_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ref_no VARCHAR(32) NULL
 );
 
 CREATE TABLE tel_comm (
