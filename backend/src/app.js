@@ -1,4 +1,5 @@
 import express from 'express';
+import orderRoutes from './routes/orderRoutes'
 
 const app = express();
 
@@ -11,6 +12,6 @@ app.get('/health', (req, res) => {
 });
 
 // Application Routes
-
+app.use('/api/orders', orderRoutes)
 
 export default app
