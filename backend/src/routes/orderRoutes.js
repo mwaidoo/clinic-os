@@ -1,9 +1,7 @@
-const express = require('express');
-const router = express.Router();
+import express from 'express';
+import * as ordersController  from '../controllers/orderController';
 
-const ordersController = require('../controllers/ordersController');
+export const router = express.Router();
 
-// GET /api/orders/:id
-router.get('/:id', ordersController.getOrderById);
+router.get('/', handleGetOrders);
 
-module.exports = router;
