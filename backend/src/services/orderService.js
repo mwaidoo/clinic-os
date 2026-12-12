@@ -1,4 +1,4 @@
-const pool = require('../db');
+const pool = require('../config/db');
 
 const getOrderById = async (orderId) => {
     const [rows] = await pool.execute(
