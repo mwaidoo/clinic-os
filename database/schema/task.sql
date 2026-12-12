@@ -12,7 +12,7 @@ CREATE TABLE assignment (
     FOREIGN KEY (order_id) REFERENCES medical_order (id)
 );
 
-/*atomic authorization unit*/
+-- atomic authorization unit
 CREATE TABLE task (
     id INT AUTO_INCREMENT PRIMARY KEY,
     service_id INT NOT NULL,
