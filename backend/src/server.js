@@ -8,11 +8,12 @@ const startServer = async () => {
   try {
     await testConnection();
 
+    const PORT = process.env.PORT || 3000
     app.listen(PORT, () => {
       console.log(`Server listening on port ${PORT}`);
     });
   } catch (error) {
-    console.error('Failed to connect to MySQL:', error.message);
+    console.error('Failed to connect:', error.message);
     process.exit(1);
   }
 };
