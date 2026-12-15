@@ -1,4 +1,4 @@
-import pool from '../config/db'
+import pool from '../config/db.js'
 
 export async function getAllOrders() {
     const [rows] = await pool.query(

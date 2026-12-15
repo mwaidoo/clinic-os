@@ -1,6 +1,8 @@
 import express from 'express';
-import * as ordersController  from '../controllers/orderController';
+import { handleGetOrders } from '../controllers/orderController.js';
 
 export const router = express.Router();
 
 router.get('/', handleGetOrders);
+
+export default router;

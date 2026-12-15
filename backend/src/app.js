@@ -1,10 +1,14 @@
 import express from 'express';
-import orderRoutes from './routes/orderRoutes'
+import path from 'path';
+import orderRoutes from './routes/orderRoutes.js'
 
 const app = express();
 
 // Allow the server to parse JSON request bodies.
 app.use(express.json());
+
+// Serve static HTML/JS files from the 'frontend' directory.
+app.use(express.static(path.join(import.meta.dirname, '../../frontend')));
 
 // Test endpoint.
 app.get('/health', (req, res) => {

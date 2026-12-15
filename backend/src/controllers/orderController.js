@@ -1,4 +1,4 @@
-import * as orderService from '../services/orderService'
+import * as orderService from '../services/orderService.js'
 
 export async function handleGetOrders() {
     try {
