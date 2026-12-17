@@ -30,7 +30,7 @@
       try {
         const response = await fetch('/api/orders');
         const rows = await response.json();
-        const tbody = document.querySelector('#users-table tbody');
+        const tbody = document.querySelector('#orders-table tbody');
 
         rows.forEach(row => {
           const tr = document.createElement('tr');
