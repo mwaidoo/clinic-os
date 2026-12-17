@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MySQL Data Table</title>
+  <style>
+    table { border-collapse: collapse; width: 60%; margin: 20px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+  <h2>Users</h2>
+  <table id="users-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rows will be inserted here -->
+    </tbody>
+  </table>
+
+  <script>
+    async function loadTableData() {
+      try {
+        const response = await fetch('/api/orders');
+        const rows = await response.json();
+        const tbody = document.querySelector('#users-table tbody');
+
+        rows.forEach(row => {
+          const tr = document.createElement('tr');
+          
+          // Use textContent to prevent XSS vulnerabilities
+          const idCell = document.createElement('td');
+          idCell.textContent = row.id;
+
+          const nameCell = document.createElement('td');
+          nameCell.textContent = row.name;
+
+          const emailCell = document.createElement('td');
+          emailCell.textContent = row.email;
+
+          tr.append(idCell, nameCell, emailCell);
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Error loading data:', err);
+      }
+    }
+
+    // Load data when the page finishes loading
+    document.addEventListener('DOMContentLoaded', loadTableData);
+  </script>
+
+</body>
+</html>
