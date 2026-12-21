@@ -119,3 +119,131 @@ VALUES
         'Order requires follow-up action or additional steps to be completed.'
     );
 
+INSERT INTO
+    patient (
+        title,
+        suffix,
+        first_name,
+        last_name,
+        middle_name,
+        first_alias,
+        last_alias,
+        birth_date,
+        address_line_1,
+        address_line_2,
+        city,
+        state,
+        postal_code
+    )
+VALUES
+    (
+        'Mr.',
+        NULL,
+        'John',
+        'Doe',
+        'A.',
+        NULL,
+        NULL,
+        '1980-01-01',
+        '123 Main St',
+        NULL,
+        'Anytown',
+        'CA',
+        '12345'
+    ),
+    (
+        'Ms.',
+        NULL,
+        'Jane',
+        'Smith',
+        NULL,
+        NULL,
+        NULL,
+        '1990-02-02',
+        '456 Elm St',
+        NULL,
+        'Othertown',
+        'NY',
+        '67890'
+    ),
+    (
+        'Dr.',
+        NULL,
+        'Alice',
+        'Johnson',
+        NULL,
+        NULL,
+        NULL,
+        '1975-03-03',
+        '789 Oak St',
+        NULL,
+        'Sometown',
+        'TX',
+        '54321'
+    ),
+    (
+        'Mrs.',
+        NULL,
+        'Emily',
+        'Brown',
+        NULL,
+        NULL,
+        NULL,
+        '1985-04-04',
+        '321 Pine St',
+        NULL,
+        'Anycity',
+        'FL',
+        '98765'
+    ),
+    (
+        'Mr.',
+        NULL,
+        'Michael',
+        'Davis',
+        NULL,
+        NULL,
+        NULL,
+        '1995-05-05',
+        '654 Cedar St',
+        NULL,
+        'Othercity',
+        'WA',
+        '24680'
+    );
+
+INSERT INTO
+    provider (
+        npi,
+        first_name,
+        last_name,
+        qualification
+    )
+VALUES
+    ('1234567890', 'John', 'Doe', 'MD'),
+    (
+        '0987654321',
+        'Jane',
+        'Smith',
+        'DO',
+    ),
+    (
+        '1122334455',
+        'Alice',
+        'Johnson',
+        'NP',
+    );
+
+INSERT INTO
+    medical_order (
+        patient_id,
+        order_type_id,
+        completion_status_id,
+        authorization_status_id,
+        urgency_id,
+        ordering_npi,
+    )
+VALUES
+    (1, 1, 1, 1, 1, '1234567890'),
+    (2, 1, 1, 1, 1, '1234567890');
+

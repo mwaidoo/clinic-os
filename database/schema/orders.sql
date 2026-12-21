@@ -60,7 +60,7 @@ CREATE TABLE
         encounter_date DATE NULL,
         signed_at DATETIME NULL,
         target_date DATE NULL,
-        expiration_date DATE NOT NULL,
+        expiration_date DATE NULL,
         FOREIGN KEY (patient_id) REFERENCES patient_db.patient (id),
         FOREIGN KEY (order_type_id) REFERENCES order_type (id),
         FOREIGN KEY (urgency_id) REFERENCES urgency (id),
