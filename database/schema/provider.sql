@@ -1,4 +1,4 @@
-/*CREATE TABLE npi();*/
+USE clinic_os_dev;
 
 CREATE TABLE service_location (
     id INT AUTO_INCREMENT PRIMARY KEY,

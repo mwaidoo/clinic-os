@@ -1,6 +1,4 @@
-DROP DATABASE IF EXISTS communication_db;
-CREATE DATABASE communication_db;
-USE communication_db;
+USE clinic_os_dev;
 
 CREATE TABLE communication (
     id INT AUTO_INCREMENT PRIMARY KEY,

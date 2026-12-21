@@ -1,7 +1,4 @@
-/*DROP DATABASE appointment_db;*/
-/*CREATE DATABASE appointment_db;*/
-/*USE appointment_db;*/
-/*SELECT DATABASE();*/
+USE clinic_os_dev;
 
 CREATE TABLE appointment_type (
     id INT AUTO_INCREMENT,

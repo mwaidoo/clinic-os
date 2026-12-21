@@ -1,4 +1,4 @@
-USE order_db;
+USE clinic_os_dev;
 
 CREATE TABLE coverage_inquiry (
     task_id INT,

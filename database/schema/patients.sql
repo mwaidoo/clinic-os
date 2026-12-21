@@ -1,31 +1,29 @@
-DROP DATABASE IF EXISTS patient_db;
-CREATE DATABASE patient_db;
-USE patient_db;
+USE clinic_os_dev;
 
 CREATE TABLE patient (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(8),
     suffix VARCHAR(8),
-    name_first VARCHAR(32) NOT NULL,
-    name_last VARCHAR(32) NOT NULL,
-    name_middle VARCHAR(32) NULL,
-    alias_first VARCHAR(32) NULL,
-    alias_last VARCHAR(32) NULL,
-    date_birth DATE NOT NULL,
+    first_name VARCHAR(32) NOT NULL,
+    last_name VARCHAR(32) NOT NULL,
+    middle_name VARCHAR(32) NULL,
+    first_alias VARCHAR(32) NULL,
+    last_alias VARCHAR(32) NULL,
+    birth_date DATE NOT NULL,
     address_line_1 VARCHAR(64) NULL,
     address_line_2 VARCHAR(64) NULL,
     city VARCHAR(64) NULL,
     state CHAR(2) NULL,
-    zip CHAR(5) NULL,
-    date_created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    postal_code CHAR(5) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 /*CREATE TABLE emergency_contact();*/
 
 CREATE TABLE policy (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    patient_id INT NOT NULL,
-    insurer_id INT NOT NULL,
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT UNSIGNED NOT NULL,
+    insurer_id INT UNSIGNED NOT NULL,
     member_id VARCHAR(64) NOT NULL,
     group_number VARCHAR(64) NULL,
     coverage_rank TINYINT UNSIGNED NULL, -- 1 = Primary, 2 = Secondary, NULL = Inactive/Unranked

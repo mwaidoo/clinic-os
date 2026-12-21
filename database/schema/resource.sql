@@ -1,7 +1,4 @@
-/*DROP DATABASE resource_db;*/
-/*CREATE DATABASE resource_db;*/
-/*USE resource_db;*/
-/*SELECT DATABASE();*/
+USE clinic_os_dev;
 
 CREATE TABLE resource_category (
     id INT AUTO_INCREMENT,
