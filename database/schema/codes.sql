@@ -4,15 +4,27 @@ CREATE TABLE
     cpt (
         id INT AUTO_INCREMENT PRIMARY KEY,
         code CHAR(5) NOT NULL UNIQUE,
-        description VARCHAR(255) NULL,
-    ) ENGINE = InnoDB;
+        description VARCHAR(255) NULL
+    ) ENGINE = INNODB DEFAULT CHARACTER
+SET
+    UTF8MB4 COLLATE UTF8MB4_0900_AS_CS;
 
 CREATE TABLE
     modifier (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        code CHAR(2) NOT NULL UNIQUE,
+        code CHAR(2) PRIMARY KEY,
         description VARCHAR(255) NULL
-    ) ENGINE = InnoDB;
+    ) ENGINE = INNODB DEFAULT CHARACTER
+SET
+    UTF8MB4 COLLATE UTF8MB4_0900_AS_CS;
+
+CREATE TABLE
+    diagnosis (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        code VARCHAR(8) NOT NULL UNIQUE,
+        description VARCHAR(255) NULL
+    ) ENGINE = INNODB DEFAULT CHARACTER
+SET
+    UTF8MB4 COLLATE UTF8MB4_0900_AS_CS;
 
 -- TODO: modifier validation: needs rework, skipped for now
 /*

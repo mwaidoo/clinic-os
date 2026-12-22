@@ -1,8 +1,8 @@
-import pool from '../config/db.js'
+import pool from "../config/db.js";
 
 export async function getAllOrders() {
-    const [rows] = await pool.query(
-        `SELECT
+  const [rows] = await pool.query(
+    `SELECT
             id,
             patient_id,
             order_type_id,
@@ -16,7 +16,7 @@ export async function getAllOrders() {
             signed_at,
             target_date,
             expiration_date
-        FROM medical_order`
-    );
-    return rows;
+        FROM medical_order`,
+  );
+  return rows;
 }

@@ -1,7 +1,0 @@
-USE clinic_os_dev;
-
-CREATE TABLE insurer (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(128) NOT NULL,
-    payer_id VARCHAR(32) NULL UNIQUE
-) ENGINE=InnoDB;

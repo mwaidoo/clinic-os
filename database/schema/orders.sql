@@ -1,7 +1,3 @@
-DROP DATABASE IF EXISTS clinic_os_dev;
-
-CREATE DATABASE clinic_os_dev;
-
 USE clinic_os_dev;
 
 CREATE TABLE
@@ -32,7 +28,7 @@ CREATE TABLE
         description VARCHAR(255) NULL,
     ) ENGINE = INNODB DEFAULT CHARACTER
 SET
-    UTF8MB4 COLLATE UTF8MB4_0900_AS_CS;
+    UTF8MB4 COLLATE UTF8MB4_0900_AS_Csa
 
 CREATE TABLE
     completion_status (
@@ -61,12 +57,14 @@ CREATE TABLE
         signed_at DATETIME NULL,
         target_date DATE NULL,
         expiration_date DATE NULL,
-        FOREIGN KEY (patient_id) REFERENCES patient_db.patient (id),
+        FOREIGN KEY (patient_id) REFERENCES patient (id),
         FOREIGN KEY (order_type_id) REFERENCES order_type (id),
+        FOREIGN KEY (completion_status_id) REFERENCES completion_status (id),
+        FOREIGN KEY (authorization_status_id) REFERENCES authorization_status (id),
         FOREIGN KEY (urgency_id) REFERENCES urgency (id),
-        FOREIGN KEY (ordering_npi) REFERENCES provider_db.provider (npi),
-        FOREIGN KEY (rendering_npi) REFERENCES provider_db.provider (npi),
-        FOREIGN KEY (service_location_id) REFERENCES provider_db.service_location (id)
+        FOREIGN KEY (ordering_npi) REFERENCES provider (npi),
+        FOREIGN KEY (rendering_npi) REFERENCES provider (npi),
+        FOREIGN KEY (service_location_id) REFERENCES service_location (id)
     ) ENGINE = INNODB DEFAULT CHARACTER
 SET
     UTF8MB4 COLLATE UTF8MB4_0900_AS_CS;
